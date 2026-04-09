@@ -8,7 +8,7 @@
 
 ## Выполненные задания
 - **Задание 1, средняя сложность** — Написать Dockerfile для Python-приложения.
-
+- **Задание 7, средняя сложность** — Использовать volume для обмена данными между контейнерами.
 ---
 
 ## **Задание 1, средняя сложность** — Написать Dockerfile для Python-приложения.
@@ -41,3 +41,46 @@ powershell -ExecutionPolicy Bypass -File python-app/tests/test_docker.ps1
 # 6. Тесты Docker (WSL)
 wsl -d Ubuntu
 bash python-app/tests/test_docker.sh
+```
+
+## **Задание 7, средняя сложность** — Использовать volume для обмена данными между контейнерами.
+### Запуск отдельного контейнера (file-reader)
+
+```bash
+# 1. Проверка Docker
+docker --version
+
+# 2. Сборка образа
+docker build --no-cache -t test-reader ./file-reader
+
+# 3. Запуск с монтированием volume
+docker run -d -p 8001:8001 -v ${PWD}/data:/data --name my-reader test-reader
+
+# 4. Тесты Python
+pytest file-reader/tests/test_api.py -v
+
+# 5. Тесты Docker (Windows без WSL)
+powershell -ExecutionPolicy Bypass -File file-reader/tests/test_docker.ps1
+
+# 6. Тесты Docker (WSL)
+wsl -d Ubuntu
+bash file-reader/tests/test_docker.sh
+```
+
+### Запуск обоих контейнеров через Docker Compose
+
+```bash
+# 1. Запуск обоих контейнеров с общим volume
+docker-compose up -d
+
+# 2. Проверка статуса
+docker-compose ps
+
+# file-reader создает файл через команду в контейнере
+docker exec file-reader sh -c "echo 'От читателя' > /data/from_reader.txt"
+# python-app создает файл внутри себя
+docker exec python-app sh -c "echo 'От приложения' > /data/from_app.txt"
+
+# 3. Запуск тестов
+pytest tests/test_shared_mode.py -v -s
+```

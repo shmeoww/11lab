@@ -120,3 +120,52 @@ BASE_URL = "http://localhost:8000"
    - Volume: ./data:/data (тот же самый)
 Оба контейнера используют общую папку ./data на хост-машине."
 **Результат:**2 контейнера запускаются, данными могут обмениваться
+### Промпт 6
+**Инструмент:** DeepSeek
+**Промпт:** "Напиши тесты для проверки общего режима работы двух контейнеров. Файл: tests/test_shared_mode.py
+Тесты:
+1. test_both_containers_run_simultaneously
+   - Запустить docker-compose up -d
+   - Проверить, что оба контейнера запущены (docker ps)
+   - Проверить, что python-app отвечает на /health
+   - Проверить, что file-reader отвечает на /files
+   - Остановить контейнеры
+
+2. test_data_sharing_between_containers
+   - Запустить контейнеры
+   - Создать файл через Python в папке ./data (или через POST /write)
+   - Через file-reader (GET /read) проверить, что файл виден
+   - Через file-reader (GET /files) проверить, что файл в списке
+   - Остановить контейнеры
+
+3. test_data_persistence_after_restart
+   - Запустить контейнеры
+   - Создать файл test.txt в ./data
+   - Выполнить docker-compose down
+   - Снова запустить docker-compose up -d
+   - Проверить, что файл test.txt всё ещё доступен через file-reader
+   - Остановить контейнеры
+
+4. test_concurrent_read_write
+   - Запустить контейнеры
+   - В 3 потоках писать файлы (file1.txt, file2.txt, file3.txt)
+   - В 3 потоках читать эти файлы через file-reader
+   - Проверить, что все операции успешны и данные корректны
+   - Остановить контейнеры
+
+5. test_container_independence
+   - Запустить контейнеры
+   - Остановить только python-app (docker stop)
+   - Проверить, что file-reader продолжает работать (GET /files)
+   - Запустить python-app снова (docker start)
+   - Проверить, что оба работают
+   - Остановить всё
+
+6. test_volume_mount_correctness
+   - Запустить контейнеры
+   - Создать файл в ./data через хост (os.makedirs, open)
+   - Проверить, что file-reader видит этот файл
+   - Проверить, что python-app видит этот файл (если есть эндпоинт)
+   - Остановить контейнеры
+Использовать: subprocess, requests, pytest, os, time, threading, docker"
+**Результат:**Все тесты проходят успешно.
