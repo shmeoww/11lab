@@ -1,0 +1,33 @@
+# Git
+.git/
+.gitignore
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
+
+# Docker
+data/                    # volume данные (не в образ)
+*.tar
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Тесты (не нужны в продакшен образе)
+tests/
+test_*.py
+*_test.py
+
+# Временные файлы
+*.tmp
+*.bak
