@@ -10,6 +10,8 @@ main
 main.exe
 go-app/main
 go-app/main.exe
+go-app/app
+go-app/app.exe
 
 # Python
 __pycache__/
