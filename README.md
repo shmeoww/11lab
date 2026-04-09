@@ -85,3 +85,24 @@ docker exec python-app sh -c "echo 'От приложения' > /data/from_app.
 # 3. Запуск тестов
 pytest tests/test_shared_mode.py -v -s
 ```
+## **Задание 9, средняя сложность** — Ограничить ресурсы (CPU, память) для контейнеров.
+
+### **Описание**
+В этом задании для контейнеров `python-app` и `file-reader` настроены ограничения ресурсов:
+- **CPU**: не более 0.5 ядра
+- **Память**: не более 256 MB
+- **Healthcheck**: автоматическая проверка работоспособности
+
+Ограничения заданы в `docker-compose.yml` через секцию `deploy.resources.limits`.
+
+### Запуск
+```bash
+#Для применения лимитов нужен флаг --compatibility:
+docker-compose --compatibility up -d
+
+#1.Проверка ограничений CPU и памяти
+pytest tests/test_resource_limits.py -v -s
+
+#2.Проверка поведения при нагрузке на память
+pytest tests/test_memory_limit.py -v -s
+```
