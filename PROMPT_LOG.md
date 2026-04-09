@@ -18,3 +18,21 @@
 2. GET /health → возвращает {"status": "ok"}
 Файл: python-app/main.py"
 **Результат:** Сервер запускается, работают все эндпоинты
+### Промпт 3
+**Инструмент:** DeepSeek
+**Промпт:** Напиши pytest тесты для FastAPI приложения.Файл: python-app/tests/test_api.py
+Тесты:
+1. test_read_root — GET / → статус 200, {"message": "Hello World"}
+2. test_health — GET /health → статус 200, {"status": "ok"}
+3. test_invalid_endpoint — GET /invalid → статус 404
+4. test_root_method_not_allowed — POST / → статус 405
+5. test_health_method_not_allowed — PUT /health → статус 405
+6. test_root_response_content_type — GET / → Content-Type содержит application/json
+7. test_health_response_content_type — GET /health → Content-Type содержит application/json
+8. test_root_response_structure — GET / → ответ содержит ключ 'message' (строка)
+9. test_health_response_structure — GET /health → ответ содержит ключ 'status' со значением 'ok'
+10. test_multiple_requests — 10 запросов GET / → все успешны с правильным ответом
+Используй requests библиотеку.
+BASE_URL = "http://localhost:8000"
+Запуск: pytest python-app/tests/ -v"
+**Результат:** Тесты успешно проходят
