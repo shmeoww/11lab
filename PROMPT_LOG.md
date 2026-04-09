@@ -10,3 +10,11 @@
 4. Запустить сервер командой: uvicorn main:app --host 0.0.0.0 --port 8000
 Файл: python-app/Dockerfile"
 **Результат:**Скрипт Dockerfile
+### Промпт 2
+**Инструмент:** DeepSeek
+**Промпт:** "Напиши FastAPI приложение для Python.
+Эндпоинты:
+1. GET / → возвращает {"message": "Hello World"}
+2. GET /health → возвращает {"status": "ok"}
+Файл: python-app/main.py"
+**Результат:** Сервер запускается, работают все эндпоинты
