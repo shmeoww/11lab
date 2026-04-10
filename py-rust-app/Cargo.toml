@@ -1,0 +1,11 @@
+[package]
+name = "py-rust-app"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+name = "py_rust_app"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = "0.23"
