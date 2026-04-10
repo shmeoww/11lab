@@ -310,3 +310,13 @@ BASE_URL = "http://localhost:8000"
 - [project] с name = "py-rust-app", version = "0.1.0", requires-python = ">=3.8"
 - [tool.maturin] с module-name = "py_rust_app" и manifest-path = "Cargo.toml""
 **Результат:**Модуль через maturin собриается.
+### Промпт 3
+**Инструмент:** DeepSeek
+**Промпт:** "Напиши FastAPI приложение, которое использует Rust модуль. Файл: py-rust-app/python/main.py
+Требования:
+1. Импортировать Rust модуль: from rust_math import sum_squares
+2. Эндпоинт POST /calculate
+   - Принимает JSON: {"numbers": [1,2,3]}
+   - Возвращает: {"sum_squares": 14}
+3. Эндпоинт GET /health → {"status": "ok"}"
+**Результат:**Приложение запускается, эндпоинты работают.
