@@ -256,3 +256,29 @@ BASE_URL = "http://localhost:8000"
 Использовать httptest.NewRecorder()
 Файл: go-app/main_test.go"
 **Результат:**Тесты все проходят успешно.
+### Промпт 4
+**Инструмент:** DeepSeek
+**Промпт:** "Напиши два скрипта для проверки scratch образа Docker с Go приложением.
+1. Bash скрипт
+Файл: go-app/test_scratch.sh
+Тесты:
+1. Сборка: docker build -t go-scratch -f go-app/Dockerfile go-app/
+2. Вывести размер образа
+3. Запуск: docker run -d -p 8081:8080 --name go-test go-scratch
+4. curl /ping → должен быть "pong"
+5. curl /health → должен быть "ok"
+6. docker exec go-test sh → ожидается ошибка "not found"
+7. Остановка и удаление контейнера
+2. PowerShell скрипт
+Файл: go-app/test_scratch.ps1
+Требования:
+- Очистка в начале: docker stop/rm go-test 2>$null
+Тесты:
+1. Сборка: docker build -t go-scratch -f go-app/Dockerfile go-app/, при ошибке exit 1
+2. Вывести размер образа
+3. Запуск: docker run -d -p 8081:8080 --name go-test go-scratch, sleep 2
+4. /ping через Invoke-RestMethod → message = "pong"
+5. /health через Invoke-RestMethod → status = "ok"
+6. docker exec go-test sh 2>&1 | Select-String "not found"
+7. Остановка и удаление контейнера"
+**Результат:**Тесты все проходят успешно.
