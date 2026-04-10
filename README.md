@@ -110,17 +110,126 @@ pytest tests/test_resource_limits.py -v -s
 pytest tests/test_memory_limit.py -v -s
 ```
 
-## **Задание 1, повышенная сложность** — Собрать Go-приложение с поддержкой статической компиляции и запустить в scratc-hобразе.
+## **Задание 1, повышенная сложность** — Собрать Go-приложение с поддержкой статической компиляции и запустить в scratch-образе
 
-Для компиляции go.mod
+### Подготовка модуля Go
+
+```bash
+# Инициализация модуля
 go mod init go-app
+```
+
+### Локальный запуск сервера
+
+```bash
+# Запуск сервера без контейнера
+go run go-app/main.go
+```
+
+Сервер будет доступен по адресу: `http://localhost:8080`
+
+- `GET /ping` — возвращает `{"message": "pong"}`
+- `GET /health` — возвращает `{"status": "ok"}`
+
+---
+
+### Работа с Docker
+
+#### Сборка образа
+
+```bash
+docker build -t go-scratch -f go-app/Dockerfile .
+```
+
+#### Запуск контейнера
+
+```bash
+docker run -d -p 8080:8080 --name test-scratch1 go-scratch
+```
+
+| Параметр | Значение |
+|----------|----------|
+| `-d` | Запуск в фоне (detached mode) |
+| `-p 8080:8080` | Проброс порта `host:container` |
+| `--name test-scratch1` | Имя контейнера |
+| `go-scratch` | Имя образа |
+
+---
+
+### Тестирование
+
+#### Unit-тесты Go
+
+```bash
+# Запуск всех unit-тестов с подробным выводом
+go test ./go-app -v
+```
+
+#### Интеграционные тесты Docker-образа
+
+| Платформа | Команда |
+|-----------|---------|
+| **WSL / Linux** | `wsl -d Ubuntu`<br>`bash go-app/tests/test_scratch.sh` |
+| **PowerShell** | `powershell -ExecutionPolicy Bypass -File go-app/tests/test_scratch.ps1` |
+
+---
+
+### Что проверяют интеграционные тесты
+
+| № | Проверка | Ожидаемый результат |
+|---|----------|---------------------|
+| 1 | Сборка Docker-образа | Успешная сборка |
+| 2 | Размер образа | Отображение размера |
+| 3 | Запуск контейнера | Контейнер стартует |
+| 4 | `GET /ping` | `{"message": "pong"}` |
+| 5 | `GET /health` | `{"status": "ok"}` |
+| 6 | Отсутствие shell | `sh: not found` (scratch) |
+| 7 | Остановка контейнера | Успешная остановка |
+| 8 | Удаление контейнера | Успешное удаление |
+---
+
+## **Задание 7, повышенная сложность** — Создать multi-stage сборку для Python-приложения с Rust-расширением.
+
+Cначала создала srs/lib.rs Cargo.toml
+
+Чтобы создался модуль вроде как
+Тесты проходят
+Cargo test --manifest-path ./py-rust-app/Cargo.toml
+
+Дальше pyproject.toml создаем и пропмт соответственно
+pip install -e ./py-rust-app
+
+установка в виртуальное окружение
+pip install maturin
+
+переход в папку нужную
+cd py-rust-app
+
+Cначала для проверки запускаем без Python pyproject другой нполный
+
+из-за русских букв в пути устанавливаем вручную
+maturin build --release
+pip install --force-reinstall .\target\wheels\py_rust_app-0.1.0-cp311-cp311-win_amd64.whl
+
+проверка работы модуля
+python -c "import py_rust_app; print('Модуль загружен!'); print(f'sum_squares([1,2,3]) = {py_rust_app.sum_squares([1,2,3])}')"
+
+Если не получается, то нужно делать то же самое но через окружение
+python -m venv venv
+
+активировать окружение
+.\venv\Scripts\Activate.ps1
+
+Установите FastAPI 
+pip install fastapi uvicorn
+cd py-rust-app\python
 
 Запуск сервера
-go run go-app/main.go
+uvicorn main:app --reload
 
-Создание докер образа go-scratch
-docker build -t go-scratch -f go-app/Dockerfile .
-docker run -d -p 8080:8080 --name test-scratch1 go-scratch
+Дальше делаем Dockerfile
+Добавляем Cargo.toml
+pyo3 = { version = "0.23", features = ["extension-module"] }
 
-Тесты го
-go test ./go-app -v
+идем на уровень выше
+cd ..

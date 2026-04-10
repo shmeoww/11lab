@@ -8,4 +8,4 @@ name = "py_rust_app"
 crate-type = ["cdylib"]
 
 [dependencies]
-pyo3 = "0.23"
+pyo3 = { version = "0.23", features = ["extension-module"] }

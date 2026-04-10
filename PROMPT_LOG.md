@@ -319,4 +319,22 @@ BASE_URL = "http://localhost:8000"
    - Принимает JSON: {"numbers": [1,2,3]}
    - Возвращает: {"sum_squares": 14}
 3. Эндпоинт GET /health → {"status": "ok"}"
-**Результат:**Приложение запускается, эндпоинты работают.
+**Результат:**Все запускается, эндпоинты работают.
+### Промпт 4
+**Инструмент:** DeepSeek
+**Промпт:** "Напиши Dockerfile с multi-stage сборкой.
+Файл: py-rust-app/Dockerfile
+Этапы:
+1. builder-rust: собирает Rust модуль в .whl
+2. builder-python: устанавливает .whl и зависимости
+3. final: копирует код и модули, запускает uvicorn
+Подробности:
+- Rust образ: rust:1.85
+- Python образ: python:3.11-slim
+- Установка maturin: cargo install maturin
+- Сборка: maturin build --release
+- Копирование .whl из /target/wheels/
+- Установка: pip install *.whl
+- Копирование python/main.py
+- Запуск: uvicorn main:app --host 0.0.0.0 --port 8000"
+**Результат:**Docker собирается и запускается, эндпоинты выполняются.
