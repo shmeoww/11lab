@@ -7,7 +7,7 @@ services:
     ports:
       - "8000:8000"
     volumes:
-      - "C:\\Users\\Даша\\OneDrive\\Desktop\\3 курс_2\\Методы и технологии программирования\\lab_11\\data:/data"
+      - ./data:/data
     networks:
       - shared-network
     restart: unless-stopped
@@ -29,7 +29,7 @@ services:
     ports:
       - "8001:8001"
     volumes:
-      - "C:\\Users\\Даша\\OneDrive\\Desktop\\3 курс_2\\Методы и технологии программирования\\lab_11\\data:/data"
+      - ./data:/data
     networks:
       - shared-network
     restart: unless-stopped
