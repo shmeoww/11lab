@@ -301,4 +301,12 @@ BASE_URL = "http://localhost:8000"
    - test_sum_squares_empty
    - test_sum_squares_negative
 5. Использовать pyo3 = "0.23""
-**Результат:**Rust ьщдуль запускается, тесты проходят успешно.
+**Результат:**Rust модуль запускается, тесты проходят успешно.
+### Промпт 2
+**Инструмент:** DeepSeek
+**Промпт:** "Создай pyproject.toml для сборки Rust модуля через maturin. Файл: py-rust-app/pyproject.toml
+Содержимое:
+- [build-system] с requires = ["maturin>=1.0,<2.0"] и build-backend = "maturin"
+- [project] с name = "py-rust-app", version = "0.1.0", requires-python = ">=3.8"
+- [tool.maturin] с module-name = "py_rust_app" и manifest-path = "Cargo.toml""
+**Результат:**Модуль через maturin собриается.
