@@ -30,6 +30,8 @@ target/
 Cargo.lock
 *.rs.bk
 *.d
+py-rust-app/target/
+py-rust-app/*.whl
 
 # Docker
 *.tar
